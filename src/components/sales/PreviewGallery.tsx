@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import { SmartphoneMockup, TabletMockup } from "@/components/sales/DeviceMockups";
-import { BookIcon, CloseIcon, cx, PhoneIcon, TabletIcon, ZoomIcon } from "@/components/sales/Icons";
+import { cx } from "@/components/sales/cx";
+import { BookIcon, CloseIcon, PhoneIcon, TabletIcon, ZoomIcon } from "@/components/sales/Icons";
 
 export interface PreviewPageItem {
   id: string;

@@ -1,4 +1,4 @@
-import { cx } from "@/components/sales/Icons";
+import { cx } from "@/components/sales/cx";
 
 interface ManualCover3DProps {
   src: string;

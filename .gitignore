@@ -20,6 +20,10 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Private local assets & editor workspace metadata
+.aistudio/
+public/assets/aistudio/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

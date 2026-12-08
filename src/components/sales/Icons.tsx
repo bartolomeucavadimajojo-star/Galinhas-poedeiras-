@@ -1,15 +1,10 @@
 import type { ReactNode } from "react";
 
-/** Tiny class-name joiner (avoids loading tailwind-merge on the critical path). */
-export function cx(...classes: Array<string | false | null | undefined>): string {
-  return classes.filter(Boolean).join(" ");
-}
-
 interface IconProps {
-  className?: string;
+  className?: string | undefined;
 }
 
-function Svg({ className, children }: { className?: string; children: ReactNode }) {
+function Svg({ className, children }: { className?: string | undefined; children: ReactNode }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

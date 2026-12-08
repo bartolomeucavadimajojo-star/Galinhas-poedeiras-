@@ -1,30 +1,41 @@
-# Guia de Galinhas Poedeiras
+# Manual de Criação de Galinhas Poedeiras e Produção de Ovos
 
-Quero que faça uma página de vendas  para mi sobre  MANUAL DE CRIAÇÃO DE GALINHAS POEDEIRAS E PRODUÇÃO DE OVOS, Moçambique, preço 197MT  riscar 1000MT, cta vais colocar  no checkout seguinte https://checkout.escalepay.com/2281193 Pixel meta coloquei 1517184270443666
+Página de vendas oficial do produto digital em PDF **Manual de Criação de Galinhas Poedeiras e Produção de Ovos** (edição **AgroManuais**, 62 páginas, adaptado à realidade de Moçambique).
 
+## Características principais
 
+- **Preço único:** `197 MT`
+- **Checkout oficial:** `https://checkout.escalepay.com/2281193`
+- **Meta Pixel:** `1517184270443666` (`PageView`, `ViewContent` e `InitiateCheckout` sem duplicação; `Purchase` configurado externamente na EscalePay)
+- **Optimização mobile-first:** imagens WebP responsivas (`srcSet` + `sizes`), carregamento preguiçoso da galeria interactiva, `<details>` e `<dialog>` nativos, `content-visibility: auto` e fontes do sistema em dispositivos com baixa memória ou redes lentas (2G/3G/Save-Data).
+- **Apoio oficial:** `manuaisdeavicultura@gmail.com`
 
-O site deve  ter depoimentos, sem enrolar e nenhum  botão de contactar o dono da página  
+## Stack
 
-Produto digital
+- React 19 + TypeScript (modo estrito)
+- TanStack Start / TanStack Router
+- Vite 8 + Tailwind CSS v4
+- Vitest + Testing Library
 
-This project was built with [Lovable](https://lovable.dev).
+## Desenvolvimento local
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2ce90381-135f-497d-b657-0d149e2a1405).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Necessita de Node.js (v20+) e npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+git clone https://github.com/bartolomeucavadimajojo-star/guia-de-galinhas-poedeiras.git
+cd guia-de-galinhas-poedeiras
+npm install
 npm run dev
 ```
+
+## Scripts úteis
+
+- `npm run dev` — inicia o servidor de desenvolvimento na porta `3000`
+- `npm run build` — gera o build de produção
+- `npm run lint` — verifica ESLint e Prettier
+- `npm test` — executa os testes unitários
+- `npx tsc --noEmit` — valida tipagem TypeScript estrita
+
+## Lovable
+
+Este repositório está ligado ao [Lovable](https://lovable.dev/projects/2ce90381-135f-497d-b657-0d149e2a1405). Ao enviar commits para o ramo principal no GitHub (sem `force push`), as alterações sincronizam automaticamente.

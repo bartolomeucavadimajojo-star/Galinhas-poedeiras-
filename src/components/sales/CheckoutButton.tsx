@@ -1,4 +1,5 @@
-import { ArrowRightIcon, cx } from "@/components/sales/Icons";
+import { cx } from "@/components/sales/cx";
+import { ArrowRightIcon } from "@/components/sales/Icons";
 import { EGG_MANUAL_OFFER } from "@/lib/egg-manual-offer";
 import { trackInitiateCheckout } from "@/lib/meta-pixel";
 
