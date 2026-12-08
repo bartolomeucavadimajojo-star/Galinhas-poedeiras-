@@ -1,0 +1,220 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Scoped strictly to active route and sales components so unused UI primitives do not bloat CSS.
+ */
+@import "tailwindcss" source(none);
+@source "../src/routes";
+@source "../src/components/sales";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition — oklch color tokens mapped from the brand palette:
+ * - Verde-escuro (#123D2B) -> oklch(0.32 0.068 158)
+ * - Verde secundário (#1F6545) -> oklch(0.45 0.095 156)
+ * - Dourado (#D9A441) -> oklch(0.75 0.135 80)
+ * - Branco (#FFFFFF) -> oklch(1 0 0)
+ * - Fundo claro (#F7F8F4) -> oklch(0.978 0.007 110)
+ * - Texto escuro (#202820) -> oklch(0.26 0.016 145)
+ */
+
+@theme inline {
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-forest: var(--forest);
+  --color-forest-mid: var(--forest-mid);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-checkout: var(--checkout);
+  --color-checkout-foreground: var(--checkout-foreground);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.978 0.007 110);
+  --foreground: oklch(0.26 0.016 145);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.26 0.016 145);
+  --primary: oklch(0.32 0.068 158);
+  --primary-foreground: oklch(0.99 0.004 110);
+  --forest: oklch(0.32 0.068 158);
+  --forest-mid: oklch(0.45 0.095 156);
+  --gold: oklch(0.75 0.135 80);
+  --gold-foreground: oklch(0.19 0.042 158);
+  --secondary: oklch(0.94 0.02 145);
+  --secondary-foreground: oklch(0.28 0.055 156);
+  --muted: oklch(0.95 0.01 115);
+  --muted-foreground: oklch(0.46 0.02 148);
+  --accent: oklch(0.75 0.135 80);
+  --accent-foreground: oklch(0.19 0.042 158);
+  --checkout: oklch(0.75 0.135 80);
+  --checkout-foreground: oklch(0.19 0.042 158);
+  --border: oklch(0.885 0.014 130);
+  --input: oklch(0.885 0.014 130);
+  --ring: oklch(0.45 0.095 156);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Pula layout e paint de secções fora do ecrã em Chrome Android de baixa memória */
+.section-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+/* Mockup de capa: plano e leve em telemóveis antigos, 3D subtil apenas em ecrãs maiores */
+.book-stage {
+  display: inline-block;
+}
+
+.book-3d {
+  position: relative;
+  box-shadow: 0 12px 24px oklch(0.12 0.03 158 / 0.28);
+}
+
+.book-3d-spine,
+.book-3d-pages {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .book-stage {
+    perspective: 1000px;
+  }
+
+  .book-3d {
+    transform: rotateY(-14deg) rotateX(2deg);
+    transform-style: preserve-3d;
+    box-shadow: -14px 18px 28px oklch(0.12 0.03 158 / 0.34);
+  }
+
+  .book-3d-spine {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -12px;
+    width: 12px;
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+    background: linear-gradient(
+      to right,
+      oklch(0.21 0.05 158),
+      oklch(0.32 0.068 158) 55%,
+      oklch(0.24 0.055 158)
+    );
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+  }
+
+  .book-3d-pages {
+    display: block;
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: -8px;
+    width: 8px;
+    transform-origin: left center;
+    transform: rotateY(90deg);
+    background: oklch(0.93 0.008 100);
+  }
+}
+
+.book-3d-sheen {
+  background: linear-gradient(
+    110deg,
+    oklch(1 0 0 / 0.14) 0%,
+    transparent 44%,
+    oklch(0 0 0 / 0.05) 100%
+  );
+}
+
+.open-book-gutter {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    oklch(0.18 0.02 150 / 0.14) 47%,
+    oklch(0.14 0.02 150 / 0.24) 50%,
+    oklch(0.18 0.02 150 / 0.12) 53%,
+    transparent 100%
+  );
+}
+
+/* Acordeão nativo <details> sem JavaScript */
+.faq-item summary {
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Native <dialog> backdrop */
+.preview-dialog::backdrop {
+  background-color: oklch(0.1 0.02 158 / 0.72);
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .book-3d {
+    transform: none !important;
+  }
+
+  .book-3d-spine,
+  .book-3d-pages {
+    display: none !important;
+  }
+}
